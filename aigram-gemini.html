@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIgram</title>
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet"><style>
+:root{--bg:#fff;--tx:#262626;--mu:#8e8e8e;--bd:#dbdbdb;--in:#efefef;--bl:#0095f6;--rd:#ed4956;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--tx:#f5f5f5;--mu:#a8a8a8;--bd:#262626;--in:#262626}}
+:root[data-theme="dark"]{--bg:#000;--tx:#f5f5f5;--mu:#a8a8a8;--bd:#262626;--in:#262626}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;max-width:470px;margin:0 auto;border-inline:1px solid var(--bd)}
+header{height:48px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);flex:none}
+.logo{font:400 30px "Grand Hotel","Snell Roundhand",cursive}.ics{display:flex;gap:18px}
+main{flex:1;overflow-y:auto}
+nav{display:flex;justify-content:space-around;align-items:center;height:48px;border-top:1px solid var(--bd);flex:none}
+nav button{background:none;border:0;color:var(--tx);opacity:.55;padding:6px}nav button.on{opacity:1}
+.ib{background:none;border:0;padding:0;color:inherit;display:inline-flex;cursor:pointer}.liked{color:var(--rd)}
+.bl{background:none;border:0;font:inherit;font-weight:600;color:var(--bl);cursor:pointer;padding:0}.bl:disabled{opacity:.5}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px;border-bottom:1px solid var(--bd)}
+.story{width:66px;text-align:center;flex:none;cursor:pointer}.sn{font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;flex:none;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);display:grid;place-items:center}
+.ring.mine{background:var(--bd)}.ring.s{width:34px;height:34px;padding:2px}.ring.md{width:56px;height:56px}.ring.l{width:86px;height:86px}
+.av2{width:100%;height:100%;border-radius:50%;background:var(--in);border:2px solid var(--bg);display:grid;place-items:center;font-size:28px}
+.ring.s .av2{font-size:16px;border-width:1.5px}.ring.md .av2{font-size:26px}.ring.l .av2{font-size:42px}
+.post{border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:6px}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 12px}.u{font-weight:600}
+.media{aspect-ratio:1;display:grid;place-items:center;font-size:110px;user-select:none}
+.pa{display:flex;gap:16px;padding:8px 12px 4px;align-items:center}.px{padding:0 12px}
+.ci{display:flex;gap:8px;padding:6px 12px 0;align-items:center}.ci input{border:0;background:none;padding:4px 0;outline:0}
+input,textarea{width:100%;border:1px solid var(--bd);background:none;color:var(--tx);border-radius:8px;padding:9px 11px;font:inherit}textarea{resize:none}
+.btn{border:0;background:var(--bl);color:#fff;border-radius:8px;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--in);color:var(--tx)}.btn:disabled{opacity:.5}
+.card{padding:12px;border-bottom:1px solid var(--bd)}.row{display:flex;gap:10px;align-items:center}.col{display:flex;flex-direction:column;gap:8px}
+.mu{color:var(--mu);font-size:12px}.b{font-weight:600}.item{cursor:pointer}
+.chatwrap{display:flex;flex-direction:column;height:100%}.dmtop{padding:10px 12px;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:center}
+.msgs{display:flex;flex-direction:column;gap:3px;padding:10px 12px}.chatwrap .msgs{flex:1;overflow-y:auto}
+.m{max-width:75%;padding:8px 14px;border-radius:22px;word-wrap:break-word}
+.m.me{align-self:flex-end;background:linear-gradient(135deg,#7638fa,#d300c5);color:#fff}.m.o{align-self:flex-start;background:var(--in)}
+.inbar{margin:10px 12px;border:1px solid var(--bd);border-radius:22px;padding:4px 14px;display:flex;align-items:center;gap:8px}.inbar input{border:0;outline:0;padding:6px 0}
+.dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mu);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center}.stats b{display:block;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.tile{aspect-ratio:1;display:grid;place-items:center;font-size:40px}
+#ov{position:fixed;inset:0;background:var(--bg);z-index:9;display:grid;place-items:center;padding:20px}
+#ov .card{background:var(--bg);border:1px solid var(--bd);border-radius:12px}.hide{display:none!important}
+</style></head><body>
+<header id="hd"><span class="logo">AIgram</span><span class="ics" id="hic"></span></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="ov" class="hide"><div class="card col" style="width:100%;max-width:380px">
+<h2 style="margin:0">Crie seu perfil ✨</h2>
+<input id="on" placeholder="Seu nome" maxlength="24">
+<input id="ok" type="password" placeholder="Chave do Gemini (pode colar depois)"><input id="oe" placeholder="Emoji do avatar" maxlength="4" value="😎">
+<textarea id="ob" rows="2" placeholder="Bio (ex: curto café e memes)"></textarea>
+<button class="btn" id="ook">Entrar</button></div></div>
+<script>
+const $=s=>document.querySelector(s);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KEY='aigram_v1';
+let S={me:null,personas:[
+{id:'p1',name:'Luna Prado',handle:'lunaprado',emoji:'🎨',bio:'Artista, sonhadora e noturna',pers:'artista sensível, poética, ama gatos e café, fala com carinho'},
+{id:'p2',name:'Theo Gamer',handle:'theo.exe',emoji:'🎮',bio:'Joga de tudo, reclama de tudo',pers:'nerd sarcástico, gírias de internet, zoeiro mas gente boa'},
+{id:'p3',name:'Dona Marta',handle:'martinha60',emoji:'👵',bio:'Avó, receitas e fofocas',pers:'avó brasileira carinhosa, fofoqueira, chama todo mundo de meu bem'}],
+posts:[],chats:{}};
+let tab='feed',chatId=null,busy=false,drafts={},typing={},ctrls={},timers={};
+try{const j=localStorage.getItem(KEY);if(j)S=Object.assign(S,JSON.parse(j))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let _s;async function smp(){if(_s===undefined){try{_s=window.claude?await claude.use('sample'):null}catch(e){_s=null}}return _s}
+const gk=()=>{try{return localStorage.getItem('aigram_gkey')||''}catch(e){return''}};
+const gm=()=>{try{return localStorage.getItem('aigram_gmodel')||'gemini-flash-latest'}catch(e){return'gemini-flash-latest'}};
+function setKey(k,m){try{localStorage.setItem('aigram_gkey',k);if(m)localStorage.setItem('aigram_gmodel',m)}catch(e){}}
+async function ask(p,signal){const k=gk();if(!k)throw new Error('Cole sua chave do Gemini na aba Perfil');
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(gm())+':generateContent',{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:1}})});
+ if(!r.ok){let t='';try{t=(await r.json()).error.message}catch(e){}throw new Error('Gemini '+r.status+(t?': '+t.slice(0,80):''))}
+ const d=await r.json();const t=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts.map(x=>x.text||'').join('');
+ if(!t)throw new Error('Resposta vazia');return JSON.parse(t.replace(/```json|```/g,'').trim())}
+const A=id=>id==='me'?{id:'me',name:S.me.name,emoji:S.me.emoji,bio:S.me.bio}:S.personas.find(p=>p.id===id);
+const ctx=p=>p.name+' (@'+p.handle+'): '+p.bio+'. Personalidade: '+p.pers;
+const plist=()=>S.personas.map(p=>p.id+' = '+ctx(p)).join('\n');
+function ago(t){const m=Math.floor((Date.now()-t)/60000);return m<1?'agora':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'}
+
+function toast(t){const d=el('div',null,t);d.style.cssText='position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:20;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90%';document.body.append(d);setTimeout(()=>d.remove(),3000)}
+
+/* ---------- navegação ---------- */
+const IC={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',send:'<path d="M22 3 2 10l8 3 3 8z"/><path d="M22 3 10 13"/>',heart:'<path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/>',cm:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/>'};
+function ic(n,sz,fill){const s=el('span','ib');s.innerHTML='<svg viewBox="0 0 24 24" width="'+(sz||24)+'" height="'+(sz||24)+'" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';return s}
+function av(a,k){const r=el('div','ring '+(k||'s'));r.append(el('div','av2',a?a.emoji:'?'));return r}
+const hn=a=>a.handle||a.name.toLowerCase().replace(/\s/g,'');
+function grad(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return 'linear-gradient(135deg,hsl('+h+',75%,62%),hsl('+((h+60)%360)+',80%,55%))'}
+const tabs=[['feed','home'],['ppl','search'],['new','plus'],['chat','send'],['me','me']];
+function renderNav(){const n=$('#nav');n.textContent='';tabs.forEach(([k,i])=>{const b=el('button',tab===k?'on':'');b.append(k==='me'?av(S.me,'s'):ic(i,26,tab===k&&k==='feed'));b.onclick=()=>{tab=k;chatId=null;render()};n.append(b)})}
+function render(){renderNav();const m=$('#main');m.textContent='';m.style.overflow='';
+ $('#hd').classList.toggle('hide',tab==='chat'&&!!chatId);
+ const h=$('#hic');h.textContent='';const hb=ic('heart',24);hb.onclick=()=>toast('Nenhuma notificação nova');const sb=ic('send',24);sb.onclick=()=>{tab='chat';chatId=null;render()};h.append(hb,sb);
+ ({feed:viewFeed,ppl:viewPpl,new:viewNew,chat:viewChat,me:viewMe})[tab](m)}
+
+/* ---------- feed ---------- */
+function viewFeed(m){
+ const st=el('div','stories');
+ [{id:'me',emoji:S.me.emoji,name:'Seu story'}].concat(S.personas).forEach(p=>{const s=el('div','story');const r=av(p,'');r.className='ring'+(p.id==='me'?' mine':'');s.append(r,el('div','sn',p.id==='me'?'Seu story':p.name.split(' ')[0]));s.onclick=()=>{if(p.id==='me')tab='new';else{tab='chat';chatId=p.id}render()};st.append(s)});
+ const gb=el('button','bl',busy?'Gerando…':'✨ Atualizar feed');gb.style.cssText='display:block;margin:8px auto';gb.disabled=busy;gb.onclick=genPosts;
+ const L=el('div');L.id='plist';m.append(st,gb,L);drawPosts()}
+function viewNew(m){const c=el('div','card col');c.append(el('div','b','Nova publicação'));const t=el('textarea');t.rows=5;t.placeholder='Escreva uma legenda...';
+ const b=el('button','btn','Compartilhar');b.onclick=()=>{const x=t.value.trim();if(x){tab='feed';myPost(x)}};c.append(t,b);m.append(c)}
+function like(p,only){if(only&&p.liked)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;save();drawPosts()}
+function drawPosts(){const L=$('#plist');if(!L)return;L.textContent='';
+ if(!S.posts.length){const e=el('p','mu','Nenhum post ainda. Toque em “Atualizar feed”!');e.style.padding='20px';L.append(e)}
+ S.posts.forEach(p=>{const a=A(p.a);if(!a)return;const c=el('article','post');
+  const h=el('div','ph');const dt=el('span','mu','···');dt.style.marginLeft='auto';h.append(av(a,'s'),el('span','u',hn(a)),el('span','mu','• '+ago(p.t)),dt);
+  const md=el('div','media',a.emoji);md.style.background=grad(p.id);md.ondblclick=()=>like(p,true);
+  const pa=el('div','pa');const lk=ic('heart',26,p.liked);if(p.liked)lk.classList.add('liked');lk.onclick=()=>like(p);
+  const cb=ic('cm',24);cb.onclick=()=>{p.open=true;drawPosts()};pa.append(lk,cb,ic('send',24));
+  const lc=el('div','px b',p.likes+(p.likes===1?' curtida':' curtidas'));
+  const cap=el('div','px');cap.append(el('b',null,hn(a)+' '),p.x);c.append(h,md,pa,lc,cap);
+  if(p.cm.length>2&&!p.open){const v=el('div','px mu','Ver todos os '+p.cm.length+' comentários');v.style.cursor='pointer';v.onclick=()=>{p.open=true;drawPosts()};c.append(v)}
+  (p.open?p.cm:p.cm.slice(-2)).forEach(k=>{const q=A(k.a);const d=el('div','px');d.append(el('b',null,(q?hn(q):'?')+' '),k.x);c.append(d)});
+  const row=el('div','ci');const i=el('input');i.placeholder='Adicione um comentário...';i.value=drafts[p.id]||'';i.oninput=()=>drafts[p.id]=i.value;
+  const go=el('button','bl','Publicar');const doC=()=>{const x=i.value.trim();if(!x)return;drafts[p.id]='';myComment(p,x)};
+  go.onclick=doC;i.onkeydown=e=>{if(e.key==='Enter')doC()};row.append(i,go);c.append(row);L.append(c)})}
+function addComment(p,a,x){p.cm.push({a,x});save();if(tab==='feed')drawPosts()}
+async function myPost(x){const p={id:'x'+Date.now(),a:'me',x,t:Date.now(),likes:0,cm:[]};S.posts.unshift(p);save();render();
+ try{const r=await ask(`Rede social fictícia. ${S.me.name} (${S.me.bio}) postou: "${x}".\nPerfis:\n${plist()}\nEscolha 2 a 3 perfis para comentar, cada um fiel à sua personalidade. Comentários curtos em pt-BR. Retorne só JSON: {"likes":número,"comments":[{"id":"p1","text":"..."}]}`);
+  p.likes=Math.min(+r.likes||0,99);save();drawPosts();
+  for(const k of r.comments||[]){await sleep(1200+Math.random()*1500);if(A(k.id))addComment(p,k.id,k.text)}}catch(e){toast('Erro: '+e.message)}}
+async function myComment(p,x){addComment(p,'me',x);const au=A(p.a);if(!au||au.id==='me')return;
+ try{const r=await ask(`Você é ${ctx(au)}. Seu post: "${p.x}". Comentários:\n${p.cm.map(k=>(A(k.a)||{}).name+': '+k.x).join('\n')}\nResponda ao último comentário de ${S.me.name}, curto, em pt-BR, sem dizer que é IA. JSON: {"text":"..."}`);
+  await sleep(1200);addComment(p,au.id,r.text)}catch(e){toast('Erro: '+e.message)}}
+async function genPosts(){if(busy)return;busy=true;render();
+ try{const r=await ask(`Rede social fictícia estilo Instagram. Gere 3 posts novos, cada um de um perfil diferente, curtos, em pt-BR, com a voz de cada um (emojis com moderação). Outros perfis podem comentar (0 a 2 comentários por post).\nPerfis:\n${plist()}\nJSON: {"posts":[{"id":"p1","text":"...","likes":12,"comments":[{"id":"p2","text":"..."}]}]}`);
+  (r.posts||[]).reverse().forEach(q=>{if(!A(q.id))return;S.posts.unshift({id:'x'+Math.random(),a:q.id,x:q.text,t:Date.now(),likes:Math.min(+q.likes||0,999),cm:(q.comments||[]).filter(k=>A(k.id)).map(k=>({a:k.id,x:k.text}))})});
+  S.posts=S.posts.slice(0,40);save()}catch(e){toast('Erro: '+e.message)}busy=false;render()}
+
+/* ---------- chat ---------- */
+function viewChat(m){
+ if(!chatId){const t=el('div','b','Mensagens');t.style.cssText='padding:14px 12px;font-size:18px';m.append(t);
+  S.personas.forEach(p=>{const h=S.chats[p.id]||[],l=h[h.length-1];const c=el('div','row item');c.style.padding='8px 12px';c.append(av(p,'md'));const w=el('div');w.append(el('div','b',hn(p)),el('div','mu',l?(l.f==='me'?'Você: ':'')+l.t.slice(0,40):p.name));c.append(w);c.onclick=()=>{chatId=p.id;render()};m.append(c)});return}
+ const p=A(chatId);const w=el('div','chatwrap');
+ const top=el('div','dmtop');const bk=el('button','ib','←');bk.style.fontSize='24px';bk.onclick=()=>{chatId=null;render()};const nm=el('div');nm.append(el('div','b',p.name),el('div','mu',hn(p)));top.append(bk,av(p,'s'),nm);
+ const ms=el('div','msgs');ms.id='msgs';
+ const bar=el('div','inbar');const i=el('input');i.id='ci';i.placeholder='Mensagem...';i.autocomplete='off';
+ const go=el('button','bl','Enviar');const snd=()=>{const x=i.value.trim();if(!x)return;i.value='';sendMsg(p.id,x);i.focus()};
+ go.onclick=snd;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();snd()}};bar.append(i,go);
+ w.append(top,ms,bar);m.append(w);m.style.overflow='hidden';drawMsgs();setTimeout(()=>i.focus(),50)}
+function drawMsgs(){const ms=$('#msgs');if(!ms||!chatId)return;ms.textContent='';
+ (S.chats[chatId]||[]).forEach(k=>ms.append(el('div','m '+(k.f==='me'?'me':'o'),k.t)));
+ if(typing[chatId]){const d=el('div','m o dots');d.append(el('span'),el('span'),el('span'));ms.append(d)}
+ ms.scrollTop=ms.scrollHeight}
+function sendMsg(pid,x){(S.chats[pid]=S.chats[pid]||[]).push({f:'me',t:x});save();
+ if(ctrls[pid])ctrls[pid].abort();typing[pid]=false;drawMsgs();
+ clearTimeout(timers[pid]);timers[pid]=setTimeout(()=>reply(pid),1600)}
+async function reply(pid){const p=A(pid);const ctl=new AbortController();ctrls[pid]=ctl;typing[pid]=true;if(chatId===pid)drawMsgs();
+ const hist=S.chats[pid].slice(-30).map(k=>(k.f==='me'?S.me.name:p.name)+': '+k.t).join('\n');
+ try{const r=await ask(`Você é ${ctx(p)}. Está num chat privado com ${S.me.name} (${S.me.bio}). Responda como uma pessoa real no direct: informal, pt-BR, 1 a 3 mensagens curtas separadas, emoji com moderação, jamais diga que é IA. Responda a TODAS as mensagens recentes de ${S.me.name} que ainda não foram respondidas.\nConversa:\n${hist}\nJSON: {"messages":["..."]}`,ctl.signal);
+  const arr=(r.messages||[]).slice(0,3);
+  for(let n=0;n<arr.length;n++){if(ctl.signal.aborted)return;if(n>0){typing[pid]=true;if(chatId===pid)drawMsgs();await sleep(700+arr[n].length*25)}
+   if(ctl.signal.aborted)return;typing[pid]=false;S.chats[pid].push({f:'o',t:arr[n]});save();if(chatId===pid)drawMsgs()}
+ }catch(e){if(ctl.signal.aborted)return;S.chats[pid].push({f:'o',t:'(erro: '+e.message+')'});save()}
+ finally{if(ctrls[pid]===ctl){typing[pid]=false;if(chatId===pid)drawMsgs()}}}
+
+/* ---------- pessoas ---------- */
+function viewPpl(m){
+ const c=el('div','card col');c.append(el('div','b','Criar nova pessoa'));
+ const n=el('input');n.placeholder='Nome (opcional se pedir surpresa)';const d=el('textarea');d.rows=3;d.placeholder='Descreva: quem é, como fala, o que curte… (ou deixe vazio e deixe a IA inventar)';
+ const b=el('button','btn',busy?'Criando…':'Criar com IA');b.disabled=busy;b.onclick=()=>mkPerson(n.value.trim(),d.value.trim());
+ c.append(n,d,b);m.append(c);
+ S.personas.forEach(p=>{const k=el('div','card row');k.append(av(p));const w=el('div');w.style.flex='1';w.append(el('div','b',p.name+'  @'+p.handle),el('div','mu',p.bio));k.append(w);
+  const ch=el('button','btn g','💬');ch.onclick=()=>{tab='chat';chatId=p.id;render()};const x=el('button','btn g','🗑');
+  x.onclick=()=>{if(x.dataset.s){S.personas=S.personas.filter(q=>q.id!==p.id);S.posts=S.posts.filter(q=>q.a!==p.id);delete S.chats[p.id];save();render()}else{x.dataset.s=1;x.textContent='Certeza?'}};
+  k.append(ch,x);m.append(k)})}
+async function mkPerson(name,desc){if(busy)return;busy=true;render();
+ try{const r=await ask(`Crie um perfil fictício e único para uma rede social brasileira.${name?' Nome: '+name+'.':''}${desc?' Descrição do usuário: '+desc:' Invente algo criativo e diferente de: '+S.personas.map(p=>p.name).join(', ')}\nJSON: {"name":"...","handle":"sem espaços","emoji":"1 emoji","bio":"bio curta","pers":"personalidade e jeito de falar em 1 frase"}`);
+  const p={id:'p'+Date.now(),name:r.name||name||'Alguém',handle:String(r.handle||'user').replace(/\s/g,''),emoji:r.emoji||'🙂',bio:r.bio||'',pers:r.pers||desc};
+  S.personas.push(p);save();toast(p.name+' entrou na rede!')}catch(e){toast('Erro: '+e.message)}busy=false;render()}
+
+/* ---------- perfil ---------- */
+let editing=false;
+function viewMe(m){const mine=S.posts.filter(p=>p.a==='me');
+ const top=el('div','row');top.style.padding='16px';top.append(av(S.me,'l'));
+ const st=el('div','stats');[[mine.length,'posts'],[S.personas.length,'seguidores'],[S.personas.length,'seguindo']].forEach(([n,l])=>{const d=el('div');d.append(el('b',null,n),el('span','mu',l));st.append(d)});top.append(st);m.append(top);
+ const bio=el('div');bio.style.padding='0 16px 10px';bio.append(el('div','b',S.me.name),el('div',null,S.me.bio));m.append(bio);
+ const eb=el('button','btn g',editing?'Fechar':'Editar perfil');eb.style.cssText='margin:0 16px 12px;width:calc(100% - 32px)';eb.onclick=()=>{editing=!editing;render()};m.append(eb);
+ if(editing){const c=el('div','card col');const n=el('input');n.value=S.me.name;const e=el('input');e.value=S.me.emoji;e.maxLength=4;const b=el('textarea');b.rows=2;b.value=S.me.bio;
+  const sv=el('button','btn','Salvar');sv.onclick=()=>{S.me={name:n.value.trim()||S.me.name,emoji:e.value||'😎',bio:b.value};save();editing=false;render();toast('Perfil salvo')};
+  const rs=el('button','btn g','Apagar tudo e recomeçar');rs.onclick=()=>{if(rs.dataset.s){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}else{rs.dataset.s=1;rs.textContent='Toque de novo para confirmar'}};
+  c.append(n,e,b,sv,rs);m.append(c)}
+ const kc=el('div','card col');kc.append(el('div','b','Chave do Gemini'),el('div','mu','Grátis em aistudio.google.com/apikey. Fica salva só neste navegador.'));
+ const ki=el('input');ki.type='password';ki.placeholder=gk()?'•••• salva (cole outra para trocar)':'Cole sua chave aqui';const mi=el('input');mi.value=gm();
+ const kb=el('button','btn','Salvar');kb.onclick=()=>{setKey(ki.value.trim()||gk(),mi.value.trim()||'gemini-flash-latest');toast('Salvo');render()};kc.append(ki,mi,kb);m.append(kc);
+ const g=el('div','grid');mine.forEach(p=>{const t=el('div','tile',S.me.emoji);t.style.background=grad(p.id);g.append(t)});m.append(g)}
+
+/* ---------- início ---------- */
+function start(){$('#main').style.overflow='';if(!S.me){$('#ov').classList.remove('hide');
+ $('#ook').onclick=()=>{const n=$('#on').value.trim();if(!n)return;const kk=$('#ok').value.trim();if(kk)setKey(kk);S.me={name:n,emoji:$('#oe').value||'😎',bio:$('#ob').value.trim()||'Novo por aqui'};save();$('#ov').classList.add('hide');render();genPosts()}}
+ if(S.me)render()}
+start();
+</script></body></html>
